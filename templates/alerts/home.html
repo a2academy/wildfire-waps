@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}WAPS - Wildfire Alert & Prediction System{% endblock %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-7">
+        <h1 class="display-4 fw-bold mb-4">
+            Stay safe from <span class="text-danger">wildfires</span>
+        </h1>
+        <p class="lead text-secondary mb-4">
+            WAPS collects real-time weather and wildfire data. Using your location, we predict if a fire is moving toward you and send personalized alerts.
+        </p>
+        <ul class="list-unstyled mb-4">
+            <li class="mb-2">✓ Location-based wildfire monitoring</li>
+            <li class="mb-2">✓ Wind direction threat prediction</li>
+            <li class="mb-2">✓ Customizable alert preferences</li>
+            <li class="mb-2">✓ Data from CAL FIRE & Weather.gov</li>
+        </ul>
+        <a href="{% url 'register' %}" class="btn btn-waps btn-lg px-4">Get Started</a>
+        <a href="{% url 'about' %}" class="btn btn-outline-secondary btn-lg px-4 ms-2">Learn More</a>
+    </div>
+    <div class="col-lg-5 text-center">
+        <div class="card p-4 border-warning">
+            <h5 class="text-warning mb-3">How it works</h5>
+            <ol class="text-start text-secondary">
+                <li class="mb-2">Register with your email</li>
+                <li class="mb-2">Allow location access</li>
+                <li class="mb-2">Set your alert preferences</li>
+                <li class="mb-2">Get alerts when fire threatens your area</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<div class="row py-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="card h-100">
+            <div class="card-header">The Problem</div>
+            <div class="card-body">
+                Wildfires cause massive destruction, and fast action saves lives and property. Many areas, especially hilly regions, have high wildfire risk. We need a system that quickly processes multiple types of data—current fire locations, weather conditions, wind direction—to give people personalized and intelligent warnings.
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">Our Solution</div>
+            <div class="card-body">
+                WAPS is a web-based alert service that delivers timely and customized warnings based on real-time wildfire and weather data. It goes beyond simple fire-mapping by using data to actively predict the direction and intensity of the threat. Users can set their own alert preferences for control over their safety warnings.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

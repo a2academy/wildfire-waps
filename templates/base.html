@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WAPS - Wildfire Alert & Prediction System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --waps-orange: #e85d04;
+            --waps-ember: #dc2f02;
+            --waps-bg: #f8f9fa;
+            --waps-card: #ffffff;
+            --waps-border: #dee2e6;
+            --waps-text: #212529;
+            --waps-text-muted: #6c757d;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--waps-bg);
+            color: var(--waps-text);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: var(--waps-card) !important;
+            border-bottom: 1px solid var(--waps-border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--waps-orange) !important;
+        }
+        .nav-link {
+            color: var(--waps-text-muted) !important;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--waps-orange) !important;
+        }
+        .navbar-toggler {
+            border-color: var(--waps-border);
+        }
+        .navbar-toggler-icon {
+            filter: none;
+        }
+        .btn-waps {
+            background: linear-gradient(135deg, var(--waps-orange), var(--waps-ember));
+            border: none;
+            color: white;
+            font-weight: 600;
+        }
+        .btn-waps:hover {
+            background: linear-gradient(135deg, #f07122, #e85d04);
+            color: white;
+        }
+        .card {
+            background: var(--waps-card);
+            border: 1px solid var(--waps-border);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            background: rgba(232, 93, 4, 0.08);
+            border-bottom: 1px solid var(--waps-border);
+            font-weight: 600;
+            color: var(--waps-text);
+        }
+        .form-control, .form-select {
+            background: #fff;
+            border: 1px solid var(--waps-border);
+            color: var(--waps-text);
+        }
+        .form-control:focus {
+            background: #fff;
+            border-color: var(--waps-orange);
+            color: var(--waps-text);
+        }
+        .alert-warning {
+            background: rgba(232, 93, 4, 0.12);
+            border-color: rgba(232, 93, 4, 0.4);
+            color: #b45309;
+        }
+        .alert-danger {
+            background: rgba(220, 47, 2, 0.1);
+            border-color: rgba(220, 47, 2, 0.4);
+            color: #a71d2a;
+        }
+        footer {
+            border-top: 1px solid var(--waps-border);
+            color: var(--waps-text-muted);
+            font-size: 0.9rem;
+        }
+        .text-secondary {
+            color: var(--waps-text-muted) !important;
+        }
+        a {
+            color: var(--waps-orange);
+        }
+        a:hover {
+            color: var(--waps-ember);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">WAPS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'settings' %}">Settings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'alerts_list' %}">Alerts</a></li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                    <li class="nav-item"><span class="nav-link">{{ user.email }}</span></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-waps btn-sm ms-2" href="{% url 'register' %}">Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">WAPS — Wildfire Alert & Prediction System • YAIS Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

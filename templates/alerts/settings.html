@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h2 class="mb-4">Alert Settings</h2>
+            <p class="text-secondary mb-4">Configure when and how you receive wildfire alerts based on your location and fire size.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone (optional)</label>
+                        {{ form.phone }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Latitude</label>
+                        {{ form.latitude }}
+                        <div class="form-text">Or use "Update My Location" on the dashboard</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Longitude</label>
+                        {{ form.longitude }}
+                    </div>
+                </div>
+                <hr class="my-4">
+                <h5 class="mb-3">Alert Preferences</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Alert when fire is within (miles)</label>
+                        {{ form.min_distance_miles }}
+                        <div class="form-text">We'll alert you when a fire is within this distance</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Minimum fire size (acres)</label>
+                        {{ form.min_acres }}
+                        <div class="form-text">Only alert for fires at least this large</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <div class="form-check">
+                        {{ form.alert_enabled }}
+                        <label class="form-check-label" for="id_alert_enabled">Enable alerts</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-waps">Save Settings</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

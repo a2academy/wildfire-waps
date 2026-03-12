@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Dashboard</h2>
+    <button id="locate-btn" class="btn btn-waps">Update My Location</button>
+</div>
+
+{% if not profile.latitude or not profile.longitude %}
+<div class="alert alert-warning">
+    <strong>Set your location</strong> to get personalized wildfire alerts. Click "Update My Location" and allow browser location access, or enter coordinates in <a href="{% url 'settings' %}">Settings</a>.
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Active Wildfires (CAL FIRE)</span>
+                <span class="badge bg-warning text-dark">{{ incidents|length }} incidents</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Acres</th>
+                                <th>County</th>
+                                <th>Status</th>
+                                {% if profile.latitude %}<th>Distance</th>{% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for inc in incidents %}
+                            <tr>
+                                <td>{{ inc.name }}</td>
+                                <td>{{ inc.acres|default:"—" }}</td>
+                                <td>{{ inc.county|default:"—" }}</td>
+                                <td><span class="badge bg-secondary">{{ inc.status|default:"Active" }}</span></td>
+                                {% if profile.latitude %}
+                                <td>
+                                    {% if inc.threat_assessment %}
+                                    {{ inc.threat_assessment.distance_miles|default:"—" }} mi
+                                    {% if inc.threat_assessment.wind_toward_user %}
+                                    <span class="text-danger" title="Wind may blow fire toward you">⚠</span>
+                                    {% endif %}
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                {% endif %}
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="text-center text-secondary">No active incidents. Data refreshes on page load.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">Your Location</div>
+            <div class="card-body">
+                {% if profile.latitude and profile.longitude %}
+                <p class="mb-0"><code>{{ profile.latitude }}, {{ profile.longitude }}</code></p>
+                <p class="text-secondary small mb-0 mt-1">Alerts within {{ profile.min_distance_miles }} miles, fires ≥ {{ profile.min_acres }} acres</p>
+                {% else %}
+                <p class="text-secondary mb-0">Location not set</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">Threat Assessments</div>
+            <div class="card-body">
+                {% for a in assessments %}
+                <div class="border-bottom border-secondary pb-2 mb-2">
+                    <strong>{{ a.incident.name }}</strong>
+                    <p class="small mb-0">{{ a.assessment.message }}</p>
+                    {% if a.assessment.alert_recommended %}
+                    <span class="badge bg-danger">Alert</span>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p class="text-secondary small mb-0">Set your location and we'll show threat assessments for nearby fires.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Recent Alerts</div>
+            <div class="card-body">
+                {% for alert in recent_alerts %}
+                <div class="border-bottom border-secondary pb-2 mb-2">
+                    <p class="small mb-0">{{ alert.message }}</p>
+                    <span class="text-secondary" style="font-size: 0.75rem;">{{ alert.created_at|timesince }} ago</span>
+                </div>
+                {% empty %}
+                <p class="text-secondary small mb-0">No alerts yet.</p>
+                {% endfor %}
+                {% if recent_alerts %}<a href="{% url 'alerts_list' %}" class="small">View all</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('locate-btn').addEventListener('click', function() {
+    if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser.');
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            const formData = new FormData();
+            formData.append('lat', pos.coords.latitude);
+            formData.append('lon', pos.coords.longitude);
+            formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+            fetch('{% url "update_location" %}', {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-CSRFToken': '{{ csrf_token }}' }
+            }).then(r => r.json()).then(data => {
+                if (data.ok) location.reload();
+                else alert(data.error || 'Failed');
+            });
+        },
+        function() { alert('Could not get location.'); }
+    );
+});
+</script>
+{% endblock %}

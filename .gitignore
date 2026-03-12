@@ -1,0 +1,19 @@
+# Django
+db.sqlite3
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.local
+staticfiles/
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
