@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card p-4">
+            <h2 class="mb-4">Report a Fire</h2>
+            <p class="text-secondary mb-4">Submit a wildfire report. Our team will verify it against official sources before displaying on the map.</p>
+            <div class="alert alert-info">
+                <strong>Note:</strong> User reports are for community awareness only. Always verify with official sources (e.g., CAL FIRE, local dispatch) and call 911 for emergencies.
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Fire name or location</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Latitude</label>
+                        {{ form.latitude }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Longitude</label>
+                        {{ form.longitude }}
+                    </div>
+                </div>
+                <p class="form-text text-secondary small">Use coordinates or a map pin. You can find coordinates at <a href="https://www.latlong.net/" target="_blank">latlong.net</a>.</p>
+                <div class="mb-4">
+                    <label class="form-label">Description (optional)</label>
+                    {{ form.description }}
+                </div>
+                <button type="submit" class="btn btn-waps">Submit Report</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

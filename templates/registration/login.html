@@ -20,7 +20,10 @@
                 </div>
                 <button type="submit" class="btn btn-waps w-100">Log In</button>
             </form>
-            <p class="mt-3 text-secondary small">No account? <a href="{% url 'register' %}">Sign up</a></p>
+            <p class="mt-3 text-secondary small">
+                <a href="{% url 'password_reset' %}">Forgot password?</a><br>
+                No account? <a href="{% url 'register' %}">Sign up</a>
+            </p>
         </div>
     </div>
 </div>

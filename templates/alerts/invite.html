@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h2 class="mb-4">Invite Friends</h2>
+            <p class="text-secondary mb-4">Share WAPS with friends and family. Send them a link to sign up.</p>
+            {% if invite_url %}
+            <div class="mb-4">
+                <label class="form-label">Your invitation link</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="invite-link" value="{{ invite_url }}" readonly>
+                    <button class="btn btn-waps" type="button" onclick="navigator.clipboard.writeText(document.getElementById('invite-link').value); alert('Copied!');">Copy</button>
+                </div>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-secondary">Generate new link</button>
+            </form>
+            <p class="text-secondary small mt-3">Links expire after 7 days. Generate a new one if needed.</p>
+            {% else %}
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-waps">Generate invitation link</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

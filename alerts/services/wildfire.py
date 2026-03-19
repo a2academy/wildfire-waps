@@ -102,6 +102,7 @@ def sync_incidents_to_db(incidents=None):
                 'started_at': parsed['started_at'],
                 'county': parsed['county'],
                 'raw_data': parsed['raw_data'],
+                'source': 'calfire',
             },
         )
         if was_created:

@@ -7,6 +7,7 @@ from math import radians, sin, cos, atan2, degrees, sqrt
 
 from alerts.models import UserProfile, WildfireIncident, UserAlert
 from alerts.services.weather import fetch_weather_for_location, parse_wind_direction
+from alerts.services.notifications import send_alert_email, send_alert_sms
 
 
 def haversine_miles(lat1, lon1, lat2, lon2):
@@ -146,4 +147,12 @@ def check_user_alerts(user):
                 threat_direction='Wind toward you' if assessment['wind_toward_user'] else '',
             )
             alerts_created.append(alert)
+            try:
+                profile = user.profile
+                if profile.notify_email:
+                    send_alert_email(user, alert)
+                if profile.notify_sms:
+                    send_alert_sms(user, alert)
+            except Exception:
+                pass
     return alerts_created

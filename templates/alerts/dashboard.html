@@ -1,9 +1,12 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <h2>Dashboard</h2>
-    <button id="locate-btn" class="btn btn-waps">Update My Location</button>
+    <div>
+        <a href="{% url 'map' %}" class="btn btn-outline-secondary btn-sm me-2">View Map</a>
+        <button id="locate-btn" class="btn btn-waps">Update My Location</button>
+    </div>
 </div>
 
 {% if not profile.latitude or not profile.longitude %}

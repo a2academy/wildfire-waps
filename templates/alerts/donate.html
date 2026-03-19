@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 text-center">
+            <h2 class="mb-4">Support WAPS</h2>
+            <p class="lead text-secondary mb-4">Your donation helps keep WAPS running and improves wildfire awareness for everyone.</p>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>$10</h4>
+                            <p class="text-secondary small mb-0">Helps cover server costs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>$25</h4>
+                            <p class="text-secondary small mb-0">Supports data integrations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>$50</h4>
+                            <p class="text-secondary small mb-0">Helps add new features</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-secondary small mt-3">Donation integration coming soon. Contact us to contribute.</p>
+            <a href="{% url 'about' %}" class="btn btn-outline-secondary">Back to About</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2>Fire Map</h2>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" data-bs-target="#filters">Filters</button>
+</div>
+
+<div id="filters" class="collapse card mb-3">
+    <div class="card-body">
+        <form id="filter-form" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Name / County</label>
+                <input type="text" name="name" class="form-control" placeholder="Search...">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All</option>
+                    <option value="Active">Active</option>
+                    <option value="Contained">Contained</option>
+                    <option value="Controlled">Controlled</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Severity</label>
+                <select name="severity" class="form-select">
+                    <option value="">All</option>
+                    <option value="critical">Critical (100k+ acres)</option>
+                    <option value="high">High (10k+)</option>
+                    <option value="medium">Medium (1k+)</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">From</label>
+                <input type="date" name="start_date" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">To</label>
+                <input type="date" name="end_date" class="form-control">
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-waps">Apply</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body p-0">
+        <div id="map" style="height: 500px;"></div>
+    </div>
+</div>
+
+<div class="small text-secondary">
+    <strong>Legend:</strong>
+    <span class="badge bg-danger">Critical</span>
+    <span class="badge bg-warning text-dark">High</span>
+    <span class="badge bg-info">Medium</span>
+    <span class="badge bg-secondary">Low</span>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const map = L.map('map').setView([37.5, -120], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+
+    const colors = { critical: '#dc3545', high: '#fd7e14', medium: '#0dcaf0', low: '#6c757d' };
+    const markers = [];
+
+    function loadIncidents(params = {}) {
+        const qs = new URLSearchParams(params).toString();
+        fetch('{% url "api_incidents" %}' + (qs ? '?' + qs : ''))
+            .then(r => r.json())
+            .then(data => {
+                markers.forEach(m => m.remove());
+                markers.length = 0;
+                data.incidents.forEach(inc => {
+                    const size = inc.severity === 'critical' ? 25 : inc.severity === 'high' ? 18 : inc.severity === 'medium' ? 12 : 8;
+                    const color = colors[inc.severity] || '#6c757d';
+                    const marker = L.circleMarker([inc.latitude, inc.longitude], {
+                        radius: size,
+                        fillColor: color,
+                        color: '#fff',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 0.8,
+                    }).addTo(map);
+                    marker.bindPopup(`<strong>${inc.name}</strong><br>${inc.acres || '?'} acres · ${inc.county || '?'}<br>${inc.status || 'Active'}`);
+                    markers.push(marker);
+                });
+            });
+    }
+
+    loadIncidents();
+
+    document.getElementById('filter-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const fd = new FormData(this);
+        const params = {};
+        fd.forEach((v, k) => { if (v) params[k] = v; });
+        loadIncidents(params);
+    });
+});
+</script>
+{% endblock %}

@@ -57,7 +57,11 @@
             background: var(--waps-card);
             border: 1px solid var(--waps-border);
             border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         .card-header {
             background: rgba(232, 93, 4, 0.08);
@@ -112,11 +116,16 @@
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'map' %}">Map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'patterns' %}">Patterns</a></li>
                     {% if user.is_authenticated %}
                     <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'settings' %}">Settings</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'alerts_list' %}">Alerts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'report_fire' %}">Report Fire</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'invite' %}">Invite</a></li>
                     {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'donate' %}">Donate</a></li>
                 </ul>
                 <ul class="navbar-nav">
                     {% if user.is_authenticated %}
@@ -131,7 +140,7 @@
         </div>
     </nav>
 
-    <main class="container py-4">
+    <main class="container py-4 main-wrap">
         {% if messages %}
         {% for message in messages %}
         <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
@@ -143,9 +152,17 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="py-4 mt-5">
-        <div class="container text-center">
-            <p class="mb-0">WAPS — Wildfire Alert & Prediction System • YAIS Project</p>
+    <footer class="py-4 mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">WAPS — Wildfire Alert & Prediction System</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <a href="{% url 'about' %}" class="text-secondary text-decoration-none me-3">About</a>
+                    <a href="{% url 'donate' %}" class="text-secondary text-decoration-none">Donate</a>
+                </div>
+            </div>
         </div>
     </footer>
 

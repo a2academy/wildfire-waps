@@ -4,15 +4,22 @@
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <h1 class="mb-4">About WAPS</h1>
-        <p class="lead text-secondary">Wildfire Alert & Prediction System — A YAIS competition project.</p>
+        <p class="lead text-secondary">Wildfire Alert & Prediction System — Stay informed, stay safe.</p>
+
+        <div class="card mb-4">
+            <div class="card-header">Mission</div>
+            <div class="card-body">
+                <p>WAPS helps communities prepare for and respond to wildfires by combining real-time fire data, weather conditions, and personalized alerts. Our goal is to give people the information they need to make informed decisions about their safety.</p>
+            </div>
+        </div>
 
         <div class="card mb-4">
             <div class="card-header">How It Works</div>
             <div class="card-body">
                 <ol>
                     <li><strong>Data Collection</strong> — We gather wildfire data (CAL FIRE), weather data (Weather.gov), and risk profiles.</li>
-                    <li><strong>User Interaction</strong> — Users register, grant location access, and set alert preferences (distance, fire size).</li>
-                    <li><strong>Alert Generation</strong> — We detect fires near you, use wind direction to predict if the fire is moving toward you, and send alerts based on your settings.</li>
+                    <li><strong>User Interaction</strong> — Users register, set location (country, state, city or coordinates), and configure alert preferences (distance, fire size, email/SMS).</li>
+                    <li><strong>Alert Generation</strong> — We detect fires near you, use wind direction to predict if the fire is moving toward you, and send alerts via email or in-app based on your settings.</li>
                 </ol>
             </div>
         </div>
@@ -24,6 +31,14 @@
                     <li><a href="https://www.fire.ca.gov/incidents" target="_blank" rel="noopener">CAL FIRE Incidents</a></li>
                     <li><a href="https://www.weather.gov" target="_blank" rel="noopener">Weather.gov (NOAA)</a></li>
                 </ul>
+                <p class="text-secondary small mt-2 mb-0">User-reported fires are verified against official sources before display.</p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">Support Us</div>
+            <div class="card-body">
+                <p>WAPS is a community project. <a href="{% url 'donate' %}">Donate</a> to help cover hosting, data integrations, and new features.</p>
             </div>
         </div>
     </div>

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>Wildfire Patterns</h2>
+    <p class="text-secondary">Explore trends and patterns in wildfire data.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">Fires by Month</div>
+            <div class="card-body">
+                <canvas id="chart-month" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">Data Sources</div>
+            <div class="card-body">
+                <p class="small text-secondary">
+                    Data is collected from CAL FIRE and other official sources. Patterns reflect historical incident data for analysis and awareness.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const chartData = {{ chart_data|safe }} || [];
+const ctx = document.getElementById('chart-month').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: chartData.map(d => d.month),
+        datasets: [
+            { label: 'Incident count', data: chartData.map(d => d.count), backgroundColor: 'rgba(232, 93, 4, 0.7)' },
+            { label: 'Acres (÷1000)', data: chartData.map(d => Math.round((d.acres || 0) / 1000)), backgroundColor: 'rgba(220, 47, 2, 0.1)' }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+{% endblock %}
